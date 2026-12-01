@@ -7,23 +7,35 @@ interface Props {
   heading?: string;
 }
 
-const { items: faqs = allFaqs, heading = 'Troubleshooting.' } = Astro.props;
+const { items: faqs = allFaqs, heading = 'Troubleshooting' } = Astro.props;
+
+// Two columns on wider screens: the first half on the left, the rest on the right. Each column grows on
+// its own when a question opens, so the other column never moves.
+const half = Math.ceil(faqs.length / 2);
+const columns = [faqs.slice(0, half), faqs.slice(half)].filter((c) => c.length);
 ---
 
 <section id="faq" class="section">
-  <div class="wrap layout">
-    <h2 class="h2">{heading}</h2>
-    <div class="list">
+  <div class="wrap">
+    <h2 class="h2 head">{heading}</h2>
+    <div class="cols">
       {
-        faqs.map((f, i) => (
-          <details open={i === 0}>
-            <summary>
-              <span class="code">E0{i + 1}</span>
-              <span class="q">{f.q}</span>
-              <span class="sign" aria-hidden="true" />
-            </summary>
-            <p>{f.a}</p>
-          </details>
+        columns.map((col, c) => (
+          <div class="list">
+            {col.map((f, j) => {
+              const i = c * half + j;
+              return (
+                <details open={i === 0}>
+                  <summary>
+                    <span class="code">E0{i + 1}</span>
+                    <span class="q">{f.q}</span>
+                    <span class="sign" aria-hidden="true" />
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
+              );
+            })}
+          </div>
         ))
       }
     </div>
@@ -31,19 +43,18 @@ const { items: faqs = allFaqs, heading = 'Troubleshooting.' } = Astro.props;
 </section>
 
 <style>
-  .layout {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 64px;
-    align-items: flex-start;
+  .head {
+    margin-bottom: 32px;
   }
 
-  .layout > .h2 {
-    flex: 1 1 300px;
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 0 48px;
   }
 
   .list {
-    flex: 2 1 480px;
     min-width: 0;
     border-top: 1px solid var(--line);
   }
@@ -54,15 +65,16 @@ const { items: faqs = allFaqs, heading = 'Troubleshooting.' } = Astro.props;
 
   summary {
     list-style: none;
-    min-height: 62px;
+    min-height: 56px;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 16px;
-    padding: 16px 0;
+    gap: 14px;
+    padding: 12px 0;
     cursor: pointer;
     font-weight: 600;
-    font-size: 17px;
+    font-size: 16px;
+    line-height: 1.35;
     color: var(--text);
   }
 
@@ -94,8 +106,30 @@ const { items: faqs = allFaqs, heading = 'Troubleshooting.' } = Astro.props;
 
   p {
     margin: 0;
-    padding: 0 0 20px 56px;
+    padding: 0 0 16px 46px;
+    font-size: 15px;
     color: var(--body);
+  }
+
+  /* Phones and small tablets: one column. The two halves simply stack, so the order stays E01 to E08. */
+  @media (max-width: 860px) {
+    .head {
+      margin-bottom: 20px;
+    }
+
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .list + .list {
+      border-top: 0;
+    }
+
+    summary {
+      min-height: 52px;
+      padding: 10px 0;
+      font-size: 15px;
+    }
   }
 
   @media (max-width: 480px) {

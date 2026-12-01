@@ -47,7 +47,7 @@ const first = patches[0];
 
   <div class="body">
     <div class="keys" role="group" aria-labelledby="pb-problem">
-      <span class="ask" id="pb-problem"><span class="led" aria-hidden="true"></span>{patchHeads.problem}</span>
+      <span class="ask" id="pb-problem">{patchHeads.problem}</span>
       {
         patches.map((p, i) => (
           <button type="button" class="key" data-index={i} data-fix={p.fix} data-topic={p.topic} data-time={p.time} data-does={p.does} aria-pressed={i === 0 ? 'true' : 'false'}>
@@ -156,11 +156,6 @@ const first = patches[0];
     font-size: clamp(15px, 1.4vw, 17px);
     letter-spacing: -0.01em;
     color: var(--text);
-  }
-
-  .ask .led {
-    width: 7px;
-    height: 7px;
   }
 
   .keys {

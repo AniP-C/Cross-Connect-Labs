@@ -71,13 +71,12 @@ const structured = [
             <p class="lede">{service.intro}</p>
             <div class="actions">
               <button type="button" class="send" data-contact data-topic={mod.topic}>
-                <span class="led" aria-hidden="true"></span>
                 {label.patchIn}
                 <span class="sr-only">: ask about {mod.name}</span>
               </button>
               <p class="call">
                 {booking.heading}
-                <button type="button" class="cable-link" data-book>{booking.cta} <span aria-hidden="true">→</span></button>
+                <button type="button" class="cable-link" data-book>{booking.cta}</button>
               </p>
             </div>
           </div>
@@ -87,7 +86,7 @@ const structured = [
             <span class="screw" style="right: 12px; top: 12px"></span>
             <span class="screw" style="left: 12px; bottom: 12px"></span>
             <span class="screw" style="right: 12px; bottom: 12px"></span>
-            <p class="sheet-head"><span class="led" aria-hidden="true"></span>{label.spec}</p>
+            <p class="sheet-head">{label.spec}</p>
             <dl class="readout lcd">
               <div><dt>{label.buildTime}</dt><dd>{mod.time}</dd></div>
               <div><dt>{label.budget}</dt><dd>{label.budgetValue}</dd></div>
@@ -272,11 +271,6 @@ const structured = [
 
   .send:hover {
     transform: translateY(-2px);
-  }
-
-  .send .led {
-    background: var(--on-copper);
-    box-shadow: 0 0 10px var(--on-copper);
   }
 
   .call {

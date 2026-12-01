@@ -301,7 +301,6 @@ a {
   height: 8px;
   border-radius: 50%;
   background: var(--led);
-  box-shadow: 0 0 10px var(--led);
 }
 
 /* Text link with a copper underline that shrinks on hover */

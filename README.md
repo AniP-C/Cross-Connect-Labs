@@ -124,7 +124,7 @@ The form opens from the patch bay switch, the rack modules, the budget knob and 
 
 Until one of these is set, the form shows the visitor their message to copy and tells them nothing was sent.
 
-Also set `whatsappDisplay` and `emailDisplay`, which are shown in the "Let's connect." section.
+Also set `whatsappDisplay` and `emailDisplay`, which are shown in the "Let's connect" section.
 
 ## Day and night
 

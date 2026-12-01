@@ -4,8 +4,6 @@ export const site = {
   name: 'Cross-Connect Labs',
   // Read inside sentences: "We reply within 12 hours with the cost."
   replyTime: '12 hours',
-  // The short form in the header's "online" light.
-  replyShort: '<12 hrs',
   // Shown as a badge in the hero. Set to '' to hide it.
   availability: '',
   title: 'Cross-Connect Labs · Websites, apps, WhatsApp bots and automation',
@@ -71,7 +69,7 @@ export const booking = {
 // Services section heading. The modules themselves are in `modules` below.
 export const rack = {
   label: 'Our services · what we build',
-  heading: 'The Rack.',
+  heading: 'The Rack',
   intro: 'Everything we build, racked up as eight modules and run by one team. Each one plugs into the others, so your website, bot and automations share one signal path. Pick a module and patch in.',
 };
 
@@ -215,7 +213,7 @@ export const servicePage = {
   fits: 'Good fit if',
   cases: 'From the case files',
   casesLink: 'see all case files',
-  faq: 'Troubleshooting.',
+  faq: 'Troubleshooting',
   patchIn: 'patch in',
   others: 'Other modules in the rack',
 };
@@ -411,11 +409,12 @@ export const budgets = [
     items: ['An online store with admin panel', 'A clinic bot with patient CRM', 'A mobile app for Android and iOS'] },
 ];
 
+// Signal path: how a project runs. `when` is the small copper line above each step.
 export const steps = [
-  { title: 'Tell us the idea', text: 'WhatsApp, email or the patch bay above. A few lines is enough.' },
-  { title: 'We talk, we look at it', text: 'A free chat or call. We ask anything that is unclear.' },
-  { title: 'You get the cost', text: 'One clear price that fits your budget. No hidden costs.' },
-  { title: 'It goes live', text: 'Weekly updates, then launch and 30 days of free fixes.' },
+  { when: 'Day 1', title: 'You send a few lines', text: 'A WhatsApp message, an email or the patch bay above. Rough is fine, nobody needs a brief.' },
+  { when: 'Within a working day', title: 'We reply with questions', text: 'Usually on WhatsApp. If it’s easier to talk, we hop on a free 30-minute call.' },
+  { when: 'Before any work starts', title: 'You get one price', text: 'What it costs, what’s in it and how long it takes, worked out around the budget you gave us.' },
+  { when: 'Every week, then launch', title: 'You watch it being built', text: 'An update each week. At hand-over: the code, the logins, a walkthrough video and 30 days of free fixes.' },
 ];
 
 // Field reports: short notes on what our builds have done, taken from real projects. No client quotes.
