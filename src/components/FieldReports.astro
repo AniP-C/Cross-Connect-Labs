@@ -7,14 +7,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <section class="section" aria-labelledby="reports-title">
   <div class="wrap">
     <div class="head">
-      <h2 id="reports-title" class="h2">Field reports.</h2>
+      <h2 id="reports-title" class="h2">Field reports</h2>
       <p class="count" aria-hidden="true"><span data-count>01</span> / {pad(reports.length)} · {phone.reportsHint}</p>
     </div>
     <div class="grid" data-reports aria-label="Field reports">
       {
         reports.map((r) => (
           <article class="surface">
-            <span class="tag"><span class="led" aria-hidden="true" />{r.tag}</span>
+            <span class="tag">{r.tag}</span>
             <h3>{r.title}</h3>
             <p>{r.text}</p>
           </article>
@@ -51,11 +51,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     font-size: 11px;
     letter-spacing: 0.12em;
     color: var(--muted);
-  }
-
-  .tag .led {
-    width: 6px;
-    height: 6px;
   }
 
   h3 {

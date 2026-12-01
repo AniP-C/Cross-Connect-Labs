@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { booking, nav, phone, site } from '../data/site';
+import { booking, nav, phone } from '../data/site';
 
 interface Props {
   // Off on other pages, so the section links point back to the home page.
@@ -19,10 +19,9 @@ const sheetLinks = [...nav, phone.contact].map((item) => ({ ...item, href: base 
       {nav.map((item) => <a href={base + item.href}>{item.label}</a>)}
     </nav>
     <div class="right">
-      <span class="status"><span class="led"></span>online · replies in {site.replyShort}</span>
       <button type="button" class="hurry" data-book>
         <span class="ask">{booking.hurry}</span>
-        <span class="go">{booking.hurryCta} <span aria-hidden="true">→</span></span>
+        <span class="go">{booking.hurryCta}</span>
       </button>
       <button class="mode" type="button" data-theme-toggle aria-pressed="false" aria-label="Night mode">
         <span class="track" aria-hidden="true">
@@ -62,7 +61,7 @@ const sheetLinks = [...nav, phone.contact].map((item) => ({ ...item, href: base 
      header because the header's blur and slide would trap a fixed element inside it. -->
 <div class="dock" data-dock hidden>
   <button type="button" class="dock-call" data-book>{booking.hurryCta}</button>
-  <button type="button" class="dock-send" data-contact><span class="led" aria-hidden="true"></span>{phone.send}</button>
+  <button type="button" class="dock-send" data-contact>{phone.send}</button>
 </div>
 
 <style>
@@ -95,9 +94,9 @@ const sheetLinks = [...nav, phone.contact].map((item) => ({ ...item, href: base 
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 22px;
+    gap: 4px clamp(28px, 3.4vw, 52px);
     font-family: var(--mono);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
   }
 
@@ -117,15 +116,6 @@ const sheetLinks = [...nav, phone.contact].map((item) => ({ ...item, href: base 
     flex-wrap: wrap;
     align-items: center;
     gap: 10px 18px;
-  }
-
-  .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
   }
 
   .hurry {
@@ -154,13 +144,6 @@ const sheetLinks = [...nav, phone.contact].map((item) => ({ ...item, href: base 
   .go {
     color: var(--copper-text);
     font-weight: 700;
-  }
-
-  /* Make room for the call button before the header wraps. */
-  @media (max-width: 1180px) {
-    .status {
-      display: none;
-    }
   }
 
   .mode {
@@ -245,7 +228,6 @@ const sheetLinks = [...nav, phone.contact].map((item) => ({ ...item, href: base 
     }
 
     .nav,
-    .status,
     .hurry,
     .mode .label {
       display: none;
@@ -398,11 +380,6 @@ const sheetLinks = [...nav, phone.contact].map((item) => ({ ...item, href: base 
       border: 0;
       background: var(--copper);
       color: var(--on-copper);
-    }
-
-    .dock-send .led {
-      background: var(--on-copper);
-      box-shadow: none;
     }
   }
 

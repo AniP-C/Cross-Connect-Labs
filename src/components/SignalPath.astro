@@ -4,16 +4,17 @@ import { steps } from '../data/site';
 
 <section class="section" aria-labelledby="signal-title">
   <div class="wrap">
-    <h2 id="signal-title" class="h2 head">Signal path.</h2>
+    <h2 id="signal-title" class="h2 head">Signal path</h2>
     <div class="path">
       <div class="line" aria-hidden="true"><span class="dot"></span></div>
       <ol>
         {
           steps.map((s, i) => (
             <li>
-              <span class:list={['num', { last: i === steps.length - 1 }]} aria-hidden="true">
+              <span class="num" aria-hidden="true">
                 {i + 1}
               </span>
+              <span class="when">{s.when}</span>
               <b>{s.title}</b>
               <span class="text">{s.text}</span>
             </li>
@@ -51,8 +52,23 @@ import { steps } from '../data/site';
     margin-left: -6px;
     border-radius: 50%;
     background: var(--led);
-    box-shadow: 0 0 16px var(--led);
     animation: cc-run 4s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+  }
+
+  /* Vertical run, for the stacked layout below 1000px. */
+  @keyframes cc-run-down {
+    0% {
+      top: 0;
+      opacity: 0;
+    }
+    8%,
+    92% {
+      opacity: 1;
+    }
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
   }
 
   @keyframes cc-run {
@@ -99,10 +115,11 @@ import { steps } from '../data/site';
     color: var(--copper-text);
   }
 
-  .num.last {
-    background: var(--copper);
-    color: var(--on-copper);
-    box-shadow: 0 0 20px var(--copper-glow);
+  .when {
+    margin-bottom: -6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--copper-text);
   }
 
   b {
@@ -114,29 +131,61 @@ import { steps } from '../data/site';
     color: var(--muted);
   }
 
-  /* Phones: number on the left, title and text beside it. */
-  @media (max-width: 760px) {
-    .head {
-      margin-bottom: 28px;
+  /* Below laptop width the four steps stack: number on the left, title and text beside it, and the
+     signal line runs down through the numbers so the dot always travels along the steps. Between
+     phone and laptop the steps used to wrap 2 by 2 under a straight line, so the dot ran across them. */
+  @media (max-width: 1000px) {
+    ol {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
     }
 
     .line {
-      display: none;
+      left: 22px;
+      right: auto;
+      top: 24px;
+      bottom: 24px;
+      width: 4px;
+      height: auto;
+    }
+
+    .dot {
+      top: 0;
+      left: -4px;
+      margin-left: 0;
+      margin-top: -6px;
+      animation-name: cc-run-down;
+      animation-duration: 5s;
     }
 
     li {
       display: grid;
       grid-template-columns: 48px minmax(0, 1fr);
       gap: 4px 16px;
+      max-width: 640px;
     }
 
     .num {
-      grid-row: span 2;
+      grid-row: span 3;
+    }
+
+    .when {
+      margin-bottom: 0;
+      align-self: end;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .head {
+      margin-bottom: 28px;
+    }
+
+    ol {
+      gap: 22px;
     }
 
     b {
       font-size: 18px;
-      align-self: end;
     }
   }
 </style>
